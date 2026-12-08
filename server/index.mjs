@@ -146,6 +146,21 @@ export function createApp({
     });
   }
 
+  // Marketing and private routes have independent indexing policies.
+  app.use((req, res, next) => {
+    if (/^\/(admin|confirmar|triagem|p|tv)(\/|$)/.test(req.path)) {
+      res.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    next();
+  });
+  app.get(["/marketing.html", "/index.html"], (_req, res) => res.redirect(301, "/"));
+  app.get("/", (_req, res, next) => {
+    const marketing = path.join(DIST_DIR, "marketing.html");
+    if (!fs.existsSync(marketing)) return next();
+    res.set("Cache-Control", "no-cache");
+    return res.sendFile(marketing);
+  });
+
   // Build estatico do frontend (/dist) + SPA fallback
   if (fs.existsSync(DIST_DIR)) {
     app.use(
@@ -167,12 +182,17 @@ export function createApp({
       };
       const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       app.get(/^\/(?!api\/).*/, (req, res) => {
-        const m = req.path.match(/^\/(?:c\/([^/]+)\/?)?$/);
-        if (!m) return res.sendFile(indexHtml);
+        const m = req.path.match(/^\/c\/([^/]+)\/?$/);
+        if (!m) {
+          if (req.path !== "/" && !/^\/(admin|confirmar|triagem|p|tv)(\/|$)/.test(req.path)) {
+            return res.status(404).set("X-Robots-Tag", "noindex").type("html").send('<!doctype html><html lang="pt-BR"><title>Página não encontrada — Eloa</title><h1>Página não encontrada</h1><p><a href="/">Voltar para a Eloa</a></p></html>');
+          }
+          return res.sendFile(indexHtml);
+        }
         const clinic = m[1]
           ? db.prepare("SELECT name, city, state, tagline, specialty, logo_url FROM clinics WHERE slug = ?").get(decodeURIComponent(m[1]))
           : db.prepare("SELECT name, city, state, tagline, specialty, logo_url FROM clinics ORDER BY is_demo DESC, created_at ASC LIMIT 1").get();
-        if (!clinic) return res.sendFile(indexHtml);
+        if (!clinic) return res.status(404).set("X-Robots-Tag", "noindex").sendFile(indexHtml);
         const lugar = [clinic.city, clinic.state].filter(Boolean).join("/");
         const titulo = esc(lugar ? `${clinic.name} · ${lugar}` : clinic.name);
         const desc = esc(clinic.tagline || clinic.specialty || `Agende sua consulta na ${clinic.name}.`);

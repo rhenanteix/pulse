@@ -69,7 +69,7 @@ interface NavDef {
 const ALL_NAV_ITEMS: NavDef[] = [
   {
     id: "dashboard",
-    label: "Raio-X do Dia",
+    label: "Visão geral",
     shortDesc: "Caixa garantido, sangria e fila imediata",
     group: "operacao",
     icon: Activity,
@@ -83,7 +83,7 @@ const ALL_NAV_ITEMS: NavDef[] = [
   },
   {
     id: "agenda",
-    label: "Agenda Blindada",
+    label: "Agenda",
     shortDesc: "Horários, encaixes, sala de espera e TV",
     group: "operacao",
     icon: CalendarClock,
@@ -104,7 +104,7 @@ const ALL_NAV_ITEMS: NavDef[] = [
   },
   {
     id: "crm",
-    label: "CRM Kanban",
+    label: "CRM e oportunidades",
     shortDesc: "Pipeline de pacientes, Ficha 360° e prontuário",
     group: "pacientes",
     icon: Kanban,
@@ -118,7 +118,7 @@ const ALL_NAV_ITEMS: NavDef[] = [
   },
   {
     id: "financeiro",
-    label: "Financeiro & Pix",
+    label: "Financeiro",
     shortDesc: "Conciliação, repasses e cobrança Pix EMVCo",
     group: "faturamento",
     icon: Wallet,
@@ -153,14 +153,14 @@ const ALL_NAV_ITEMS: NavDef[] = [
   },
   {
     id: "site",
-    label: "Estúdio do Site",
+    label: "Site da clínica",
     shortDesc: "Editor split-screen da Landing Page pública",
     group: "crescimento",
     icon: Palette,
   },
   {
     id: "agencia",
-    label: "Agência & API",
+    label: "Clínicas e integrações",
     shortDesc: "Clonar clínicas-demo, chaves API v1 e webhooks",
     group: "crescimento",
     icon: Building2,
@@ -256,6 +256,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
     }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [cmdIndex, setCmdIndex] = useState(0);
@@ -445,6 +446,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
 
   return (
     <div className={`pulso-shell fx-shell${mini ? " is-mini" : ""}`}>
+      <a className="eloa-skip" href="#main-content">Pular para o conteúdo</a>
       {mobileOpen && (
         <button
           type="button"
@@ -465,12 +467,12 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                 navigate(adminPathFor("dashboard"));
                 setMobileOpen(false);
               }}
-              title="Pulso — Raio-X do Dia"
+              title="Eloa — Visão geral"
             >
               <span className="fx-brand-mark" aria-hidden="true">
                 <PulsoLogo size={18} />
               </span>
-              {!mini && <span className="fx-brand-name">Pulso</span>}
+              {!mini && <span className="fx-brand-name">Eloa</span>}
             </button>
             <button
               type="button"
@@ -572,7 +574,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
           <nav className="fx-nav" aria-label="Módulos do painel">
             {groups.map((grp) => (
               <div key={grp} className="fx-nav-group">
-                {!mini && space === "gestao" && <div className="fx-nav-group-label">{GROUP_LABELS[grp]}</div>}
+                {!mini && space === "gestao" && <button type="button" className="fx-nav-group-label fx-nav-group-toggle" aria-expanded={!collapsedGroups.includes(grp)} aria-controls={`nav-${grp}`} onClick={() => setCollapsedGroups(prev => prev.includes(grp) ? prev.filter(g => g !== grp) : [...prev, grp])}>{GROUP_LABELS[grp]}<ChevronDown size={13} /></button>}
+                <div id={`nav-${grp}`} hidden={!mini && space === "gestao" && collapsedGroups.includes(grp)}>
                 {NAV_ITEMS.filter((i) => i.group === grp).map((item) => {
                   const Icon = item.icon;
                   const active = item.id === section;
@@ -597,6 +600,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
                     </a>
                   );
                 })}
+                </div>
               </div>
             ))}
           </nav>
@@ -665,7 +669,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({
           </button>
         </header>
 
-        <main className="pulso-main fx-main">
+        <div className="eloa-workbar"><span>{spaceDef.label} <ChevronRight size={14} /> <strong>{activeNav.label}</strong></span><a href="/" target="_blank" rel="noopener noreferrer">Conheça a Eloa <ExternalLink size={14} /></a></div>
+        <main id="main-content" className="pulso-main fx-main" tabIndex={-1}>
           <div className="pulso-main-inner fx-main-inner">{children}</div>
         </main>
       </div>
