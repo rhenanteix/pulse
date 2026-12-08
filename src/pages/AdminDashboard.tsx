@@ -402,7 +402,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   if (!overview || !kpis || !today) {
     return (
       <div className="bento-card" style={{ padding: 32 }}>
-        <h2 className="panel-title">Carregando Raio-X do dia...</h2>
+        <h2 className="panel-title">Carregando sua visão geral...</h2>
         <p className="page-sub">Sincronizando caixa, agenda e inteligência DATASUS.</p>
       </div>
     );
@@ -413,9 +413,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Cabecalho direto (Medix + Flux) */}
       <header className="bento-head">
         <div>
-          <h1 className="bento-title">Raio-X do dia</h1>
+          <h1 className="bento-title">Sua clínica, em perspectiva.</h1>
           <p className="bento-sub">
-            Quanto já está garantido no caixa hoje, onde há sangria e onde agir agora.
+            Acompanhe o dia, organize as prioridades e mantenha sua equipe conectada.
           </p>
         </div>
 
@@ -433,16 +433,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
       </header>
 
-      {/* Grid Principal 2 Colunas (Estilo Medix + Flux) */}
-      <div className="bento-grid-main">
-        {/* ================= COLUNA ESQUERDA (PRINCIPAL) ================= */}
-        <div className="bento-col-primary">
+      <nav className="eloa-quick-actions" aria-label="Atalhos do dia"><a href="/admin/agenda"><CalendarClock size={19} /><span>Organizar agenda<small>Horários e confirmações</small></span><ArrowUpRight size={16} /></a><a href="/admin/pacientes"><ShieldCheck size={19} /><span>Consultar pacientes<small>Fichas e histórico</small></span><ArrowUpRight size={16} /></a><a href="/admin/financeiro"><Wallet size={19} /><span>Acompanhar caixa<small>Recebimentos e cobranças</small></span><ArrowUpRight size={16} /></a></nav>
           {/* 4 KPIs leves com icones circulares pasteis */}
           <div className="bento-kpi-row">
             <ClinicStat
               icon="shieldCheck"
               tone="azul"
-              hero
               label="Caixa garantido hoje"
               value={formatCurrency(today.guaranteedCents)}
               sub={`de ${formatCurrency(today.expectedRevenueCents)} previstos`}
@@ -478,6 +474,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             />
           </div>
 
+      {/* Grid Principal 2 Colunas (Estilo Medix + Flux) */}
+      <div className="bento-grid-main">
+        {/* ================= COLUNA ESQUERDA (PRINCIPAL) ================= */}
+        <div className="bento-col-primary">
           {/* Card Escuro de Assinatura (Grafico 14d em Verde-Lima) */}
           <DarkRevenueChartCard
             series={series}
@@ -653,7 +653,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               onClick={() => navigate(adminPathFor("agenda"))}
             >
               <CalendarClock size={15} strokeWidth={2} />
-              <span>Abrir Agenda Blindada</span>
+              <span>Abrir agenda</span>
             </button>
           </section>
 
@@ -668,7 +668,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="bento-doctor-photo"
               />
               <div className="bento-doctor-meta">
-                <span className="bento-delta is-lime">Blindagem Pix</span>
+                <span className="bento-delta is-lime">Sinal no Pix</span>
                 <h3 className="bento-doctor-name">{clinic?.name || "Clínica Ativa"}</h3>
                 <span className="bento-doctor-spec">{clinic?.specialty || "Clínica Médica"}</span>
               </div>

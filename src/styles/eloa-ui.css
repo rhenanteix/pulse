@@ -1,0 +1,502 @@
+/* Eloa: shared workspace hierarchy, loaded after legacy module styles. */
+.eloa-mark {
+  color: var(--acao);
+  flex-shrink: 0;
+}
+.fx-shell {
+  grid-template-columns: 254px minmax(0, 1fr);
+}
+.fx-sidebar-wrap {
+  padding: 0;
+}
+.fx-sidebar {
+  border: 0;
+  border-right: 1px solid var(--linha);
+  border-radius: 0;
+  padding: 26px 15px 15px;
+  box-shadow: none;
+  scrollbar-width: thin;
+}
+.fx-brand-row {
+  padding: 0 8px 17px;
+}
+.fx-brand-name {
+  font-size: 26px;
+  letter-spacing: -1.3px;
+}
+.fx-brand-mark {
+  background: transparent !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+}
+.fx-brand-mark::after {
+  display: none !important;
+}
+.px-clinic {
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  padding: 11px 9px;
+}
+.px-clinic-avatar {
+  border-radius: 8px;
+  background: var(--acao-suave);
+  color: var(--acao);
+}
+.px-search {
+  border-radius: 7px;
+  min-height: 42px;
+  margin-top: 9px;
+}
+.px-user {
+  font-size: 11px;
+  padding: 9px 7px;
+  color: var(--tinta-2);
+}
+.fx-nav {
+  gap: 17px;
+  padding-top: 10px;
+}
+.fx-nav-group-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--tinta-3);
+  padding: 8px 12px;
+}
+.fx-nav-item {
+  border-radius: 7px;
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.fx-nav-item.is-active {
+  background: var(--acao-suave) !important;
+  color: var(--acao) !important;
+  box-shadow: none !important;
+}
+.fx-nav-item:hover {
+  background: var(--hover);
+}
+.fx-nav-icon {
+  color: inherit;
+}
+.px-foot {
+  border-top: 1px solid var(--linha);
+  padding-top: 12px;
+}
+.px-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+.eloa-workbar {
+  height: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--linha);
+  background: var(--superficie);
+  font-size: 11px;
+  color: var(--tinta-2);
+}
+.eloa-workbar span,
+.eloa-workbar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eloa-workbar a {
+  color: var(--tinta-2);
+  text-decoration: none;
+  min-height: 44px;
+}
+.fx-main-inner {
+  padding: 30px 32px 48px;
+  max-width: 1600px;
+  gap: 24px;
+}
+.bento-title,
+.pulso-shell .page-title {
+  font-size: clamp(25px, 2.4vw, 34px) !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.2 !important;
+}
+.bento-sub,
+.page-sub {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  color: var(--tinta-2);
+}
+.bento-head {
+  margin-bottom: 8px;
+}
+.bento-date-pill {
+  background: transparent;
+  border: 0;
+  color: var(--tinta-2);
+  font-size: 11px;
+}
+.eloa-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.eloa-quick-actions a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  color: var(--acao);
+  text-decoration: none;
+  min-width: 0;
+}
+.eloa-quick-actions span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tinta-1);
+}
+.eloa-quick-actions small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--tinta-2);
+  margin-top: 4px;
+}
+.eloa-quick-actions a > svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.pulso-shell
+  :is(
+    .panel,
+    .kpi-card,
+    .at-kpi,
+    .bento-card,
+    .bento-kpi-card,
+    .fr-card,
+    .rel-kpi,
+    .sr-kpi,
+    .cs-card,
+    .cs-col,
+    .radar-mini-stat,
+    .p360-kpi-cell,
+    .sx-stat,
+    .ag-waiting-panel,
+    .ag-week-shell,
+    .rel-days,
+    .at-side-card
+  ) {
+  border: 1px solid var(--linha) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.bento-dark-card {
+  border-radius: 12px !important;
+  background: var(--superficie-escura) !important;
+  box-shadow: none !important;
+}
+.bento-card-head {
+  padding-bottom: 16px;
+}
+.bento-card-title {
+  font-size: 15px !important;
+  letter-spacing: -0.02em;
+}
+.bento-grid-main {
+  gap: 24px;
+}
+.bento-col-primary,
+.bento-col-side {
+  gap: 24px;
+}
+.bento-action-row {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--linha);
+  padding-block: 16px;
+}
+.bento-filter-pills {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bento-filter-pill {
+  border-radius: 6px;
+  min-height: 36px;
+}
+.bento-week-day {
+  border-radius: 7px;
+}
+.bento-doctor-card {
+  background: var(--rebaixo) !important;
+}
+.pulso-shell :is(input, select, textarea) {
+  border-radius: 8px;
+}
+.pulso-shell
+  :is(.btn, .bento-pill-btn, .bento-full-dark-btn, .bento-mini-pill) {
+  border-radius: 8px;
+}
+.pulso-shell :focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+.pulso-shell table {
+  font-size: 12px;
+}
+.pulso-shell th {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding-block: 14px;
+  background: var(--rebaixo);
+}
+.pulso-shell td {
+  padding-block: 15px;
+}
+.auth-rail {
+  background: var(--superficie-escura) !important;
+}
+.auth-rail .eloa-mark {
+  color: white;
+}
+.auth-rail-title {
+  letter-spacing: -0.04em;
+}
+.auth-shell {
+  border-radius: 18px !important;
+}
+.auth-rail-mark {
+  background: transparent !important;
+}
+.auth-stage .auth-rail .eloa-mark {
+  --brand-on: #0f172a;
+}
+@media (max-width: 1200px) {
+  .fx-main-inner {
+    padding: 25px 22px;
+  }
+  .eloa-quick-actions {
+    gap: 9px;
+  }
+  .eloa-quick-actions a {
+    padding: 14px 12px;
+    gap: 9px;
+  }
+}
+@media (max-width: 960px) {
+  .fx-shell,
+  .fx-shell.is-mini {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eloa-workbar {
+    display: none;
+  }
+  .fx-sidebar-wrap.is-mobile-open {
+    padding: 0;
+  }
+  .fx-sidebar-wrap.is-mobile-open .fx-sidebar {
+    border-radius: 0;
+  }
+  .px-mobile-bar {
+    background: var(--superficie);
+    backdrop-filter: none;
+  }
+  .px-mobile-bar .px-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .fx-main-inner {
+    padding: 24px 18px 40px;
+  }
+  .px-clinic-name {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .eloa-quick-actions {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .eloa-quick-actions a {
+    padding: 12px 15px;
+  }
+  .eloa-quick-actions small {
+    display: none;
+  }
+  .bento-head-right {
+    flex-wrap: wrap;
+  }
+  .fx-main-inner {
+    padding: 20px 14px 35px;
+  }
+  .pulso-shell .page-head {
+    gap: 14px;
+  }
+  .bento-grid-main {
+    gap: 18px;
+  }
+  .bento-col-primary,
+  .bento-col-side {
+    gap: 18px;
+  }
+  .fx-sidebar-wrap .fx-sidebar {
+    max-width: calc(100vw - 40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulso-shell * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Compact, readable metrics across all workspace modules. */
+.pulso-shell .cstat {
+  background: var(--superficie) !important;
+  border: 1px solid var(--linha) !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+  text-align: left;
+  justify-items: start;
+  padding: 20px;
+  gap: 9px;
+  min-width: 0;
+}
+.pulso-shell .cstat-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 5px;
+}
+.pulso-shell .cstat-top > .ci-dot {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  background: var(--rebaixo) !important;
+  box-shadow: none !important;
+}
+.pulso-shell .cstat-top > .cstat-badge,
+.pulso-shell .cstat-top > .ci-ring {
+  position: static;
+}
+.pulso-shell .cstat-label {
+  padding: 0;
+  text-wrap: wrap;
+  font-size: 12px;
+}
+.pulso-shell .cstat-value {
+  justify-content: start;
+}
+.pulso-shell .cstat-value strong {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.2;
+  overflow-wrap: normal;
+  letter-spacing: -0.04em;
+}
+.pulso-shell .cstat-sub {
+  font-size: 11px;
+  text-wrap: wrap;
+  color: var(--tinta-2);
+}
+.pulso-shell .cstat.is-hero {
+  background: var(--acao) !important;
+}
+.pulso-shell
+  .cstat.is-hero
+  :is(
+    .cstat-value strong,
+    .cstat-label,
+    .cstat-sub,
+    .cstat-total,
+    .cstat-barlbl
+  ) {
+  color: var(--acao-texto);
+}
+.pulso-shell .cstat-barwrap {
+  justify-items: start;
+}
+.pulso-shell .cstat-bar {
+  height: 5px;
+}
+.pulso-shell .cstat-barlbl {
+  font-size: 10px;
+}
+.bento-page > .bento-kpi-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.fx-nav-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  min-height: 38px;
+}
+.fx-nav-group-toggle svg {
+  transition: transform 0.15s;
+}
+.fx-nav-group-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+@media (max-width: 1200px) {
+  .bento-page > .bento-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .pulso-shell .cstat {
+    padding: 15px 12px;
+  }
+  .pulso-shell .cstat-value strong {
+    font-size: 21px;
+  }
+  .bento-page > .bento-kpi-row {
+    gap: 9px;
+  }
+  .pulso-shell .cstat-badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+  .pulso-shell .cstat-top {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .bento-page > .bento-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* The chart keeps a light foreground in both application themes. */
+.bento-dark-card {
+  --acao-texto: #ffffff;
+  --acao: #6366f1;
+  --sidebar-ink: #ffffff;
+  --sidebar-muted: #d1e9de;
+}
+@media (max-width: 600px) {
+  .bento-action-row {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+  .bento-action-row .bento-row-avatar { grid-column: 1; grid-row: 1; }
+  .bento-action-row .bento-row-body { grid-column: 2; grid-row: 1; min-width: 0; }
+  .bento-action-row .bento-row-title { white-space: normal; }
+  .bento-action-row .bento-row-val { grid-column: 2; grid-row: 2; text-align: left; }
+  .bento-action-row .bento-row-cta { grid-column: 2; grid-row: 3; justify-content: flex-start; flex-wrap: wrap; }
+  .bento-action-row .bento-row-cta button { min-height: 44px; }
+}

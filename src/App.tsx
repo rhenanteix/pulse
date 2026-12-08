@@ -16,6 +16,7 @@ import { AuthGate } from "./components/AuthGate";
 import { PulsoLogo } from "./components/PulsoLogo";
 import { PrimeiroAcesso } from "./components/PrimeiroAcesso";
 import type { PrimeiroAcesso as PrimeiroAcessoStatus } from "./lib/api";
+import { ProductLandingPage } from "./pages/ProductLandingPage";
 import { ClinicLandingPage } from "./pages/ClinicLandingPage";
 
 const ConfirmPage = lazy(() =>
@@ -273,7 +274,7 @@ export const App: React.FC = () => {
   };
 
   if (route.kind === "landing") {
-    return <ClinicLandingPage slug={route.slug} />;
+    return route.slug ? <ClinicLandingPage slug={route.slug} /> : <ProductLandingPage />;
   }
   if (route.kind === "confirm") {
     return (
@@ -311,7 +312,7 @@ export const App: React.FC = () => {
           <span className="pulso-brand-mark">
             <PulsoLogo size={22} />
           </span>
-          <p className="panel-title">Abrindo o Pulso...</p>
+          <p className="panel-title">Abrindo a Eloa...</p>
           <p className="panel-sub">Verificando sessão e contexto da clínica ativa.</p>
         </div>
       </div>
@@ -360,7 +361,7 @@ export const App: React.FC = () => {
         <div className="ver-como-bar" role="status">
           <Eye size={16} aria-hidden="true" />
           <span>
-            <strong>Modo visitante:</strong> você está vendo o Pulso como <strong>{SPACES[verComo.access].label}</strong>. Só para ver, nada é gravado.
+            <strong>Modo visitante:</strong> você está vendo a Eloa como <strong>{SPACES[verComo.access].label}</strong>. Só para ver, nada é gravado.
           </span>
           <button
             type="button"

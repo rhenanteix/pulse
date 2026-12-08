@@ -21,9 +21,12 @@ import { App } from "./App";
 
 const rootEl = document.getElementById("root");
 if (rootEl) {
-  ReactDOM.createRoot(rootEl).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>,
-  );
+  const app = <React.StrictMode><App /></React.StrictMode>;
+  if (rootEl.dataset.prerendered === "true" && window.location.pathname === "/") {
+    ReactDOM.hydrateRoot(rootEl, app);
+  } else {
+    ReactDOM.createRoot(rootEl).render(app);
+  }
 }
+
+import "./styles/eloa-ui.css";
